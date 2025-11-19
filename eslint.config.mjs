@@ -1,5 +1,5 @@
-import prettierPlugin from 'eslint-plugin-prettier'
-import prettierConfig from 'eslint-config-prettier'
+import prettierPlugin from "eslint-plugin-prettier";
+import prettierConfig from "eslint-config-prettier";
 
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
@@ -20,11 +20,11 @@ const eslintConfig = defineConfig([
 
   // Prettier integration
   {
-    files: ['**/*.{js,mjs,cjs,jsx,ts,tsx}'],
+    files: ["**/*.{js,mjs,cjs,jsx,ts,tsx}"],
     plugins: { prettier: prettierPlugin },
     rules: {
       ...prettierConfig.rules, // Disable conflicting ESLint rules
-      'prettier/prettier': 'error', // Treat Prettier formatting issues as ESLint errors
+      "prettier/prettier": "error", // Treat Prettier formatting issues as ESLint errors
     },
   },
 ]);
