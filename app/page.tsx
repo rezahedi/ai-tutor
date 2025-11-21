@@ -2,6 +2,7 @@
 
 import { useChat } from "@ai-sdk/react";
 import { useState } from "react";
+import Quiz from "./components/quiz";
 
 export default function Chat() {
   const [input, setInput] = useState("");
@@ -16,6 +17,19 @@ export default function Chat() {
             switch (part.type) {
               case "text":
                 return <div key={`${message.id}-${i}`}>{part.text}</div>;
+              case "tool-quiz":
+                if (part.state === "input-streaming")
+                  return <div key={`${message.id}-${i}`}>Loading ...</div>;
+
+                if (part.state === "input-available") {
+                  const quizQuestion = part.input as {
+                    question: string;
+                    answerOptions: string[];
+                    answer: number;
+                  };
+                  return <Quiz key={`${message.id}-${i}`} {...quizQuestion} />;
+                }
+                return <div key={`${message.id}-${i}`}>Error occurred!</div>;
             }
           })}
         </div>
