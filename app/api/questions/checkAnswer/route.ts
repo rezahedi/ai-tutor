@@ -1,6 +1,5 @@
-import { questionSchema } from "@/app/questions/types";
-import { gateway, generateObject } from "ai";
-import { z } from "zod";
+import { feedbackSchema } from "@/app/questions/types";
+import { convertToModelMessages, gateway, generateObject } from "ai";
 
 const LEVEL = "intermediate B2";
 const PHRASEBOOK = [
@@ -14,15 +13,23 @@ const TOPIC =
   "Situational Practice: Product Launch Week - You are on a tight project deadline and desperately need help. A coworker approaches you.";
 
 export async function POST(req: Request) {
-  const context = await req.json();
+  const { question, answer } = await req.json();
 
   const result = await generateObject({
     model: gateway("openai/gpt-4.1-mini"),
     experimental_telemetry: { isEnabled: true },
-    // messages: convertToModelMessages(messages),
-    system: `You are an English tutor playing a role on '${TOPIC}' Open-ended Practice, asking for personal favors from the user and user's level is '${LEVEL}', question shouldn't be longer than 10 words. Use Phrase book: ${JSON.stringify(PHRASEBOOK)}`,
-    prompt: ``,
-    schema: questionSchema,
+    messages: [
+      {
+        role: "assistant",
+        content: question,
+      },
+      {
+        role: "user",
+        content: answer,
+      },
+    ],
+    system: `You are an English tutor playing a role on '${TOPIC}' Open-ended Practice, asked a personal favors from the user and user's level is '${LEVEL}'. Used Phrase book: ${JSON.stringify(PHRASEBOOK)}. Evaluate the user's answer and if really needed provide short feedback on how to improve it otherwise just provide positive feedback.`,
+    schema: feedbackSchema,
   });
 
   return result.toJsonResponse();
