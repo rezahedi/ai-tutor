@@ -2,11 +2,11 @@ import {
   EyeOffIcon,
   LanguagesIcon,
   LightbulbIcon,
-  Volume2Icon,
   WandSparklesIcon,
 } from "lucide-react";
 import { QuestionAnswerType } from "./types";
 import { useState } from "react";
+import ReadLoadButton from "./ReadLoadButton";
 
 const QuestionView = ({
   question,
@@ -33,7 +33,11 @@ const QuestionView = ({
       <div className="p-4 bg-white/10 rounded-2xl rounded-tl-none self-start max-w-10/12">
         <p>{question.question}</p>
         <div className="flex gap-3 mt-4">
-          <Volume2Icon className="size-4" />
+          <ReadLoadButton
+            text={question.question || ""}
+            className="size-4"
+            autoPlay={question.answer === null}
+          />
           <LanguagesIcon className="size-4" />
           <EyeOffIcon className="size-4" />
         </div>
