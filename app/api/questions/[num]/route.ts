@@ -17,9 +17,8 @@ export async function POST(req: Request) {
 
   const result = await generateObject({
     model: gateway("openai/gpt-4.1-mini"),
-    experimental_telemetry: { isEnabled: true },
-    messages,
-    system: `You are an English tutor playing a role on '${TOPIC}' Open-ended Practice, asking for personal favors from the user and user's level is '${LEVEL}', question shouldn't be longer than 10 words. Use Phrase book: ${JSON.stringify(PHRASEBOOK)}`,
+    ...(messages.length > 0 ? { messages } : { prompt: "" }),
+    system: `You are an English tutor playing a role on '${TOPIC}' Open-ended Practice, asking for personal favors from the user and user's level is '${LEVEL}', question shouldn't be longer than 10 words. Use user's Phrase book: ${JSON.stringify(PHRASEBOOK)}`,
     schema: questionSchema,
   });
 

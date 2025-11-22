@@ -9,12 +9,12 @@ export const questionSchema = z.object({
   note: z
     .string()
     .describe(
-      "Explanation to users how to answer the question. ex: 'Make a remark about your current state.'"
+      "Explanation to users how to answer the question using the phrase book. ex: 'Make a remark about your current state.'"
     ),
   hints: z
     .string()
     .describe(
-      "Hints to help users answer the question, ex: 'I could really use ___; ex. some me time; a break tomorrow; an afternoon to unwind'"
+      "Hints to help users answer the question, suggest a start point to users, following few sentence compilation, follow example format: 'I could really use ___; ex. some me time; a break tomorrow; an afternoon to unwind'"
     ),
 });
 
